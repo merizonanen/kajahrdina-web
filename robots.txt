@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://merizonanen.github.io/kajahrdina-web/sitemap.xml

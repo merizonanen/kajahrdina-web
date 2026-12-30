@@ -1,0 +1,160 @@
+/* Kája Hrdina fotograf – společný styl webu */
+:root {
+  --pozadi: #111214;
+  --pozadi-2: #1a1c20;
+  --karta: #202329;
+  --text: #ecebe8;
+  --text-2: #a9a8a3;
+  --akcent: #f2a93b;      /* barva světel na podiu */
+  --akcent-tmavy: #c9831c;
+  --linka: #2e3138;
+  --sirka: 1120px;
+  --zaobleni: 10px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--pozadi);
+  color: var(--text);
+  font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+img { max-width: 100%; display: block; }
+a { color: var(--akcent); }
+a:hover { color: #ffc56b; }
+h1, h2, h3 { line-height: 1.2; margin: 0 0 .6em; }
+h1 { font-size: clamp(2rem, 5vw, 3.2rem); letter-spacing: -.02em; }
+h2 { font-size: clamp(1.5rem, 3.2vw, 2.1rem); }
+h3 { font-size: 1.2rem; }
+p { margin: 0 0 1em; }
+
+.obal { max-width: var(--sirka); margin: 0 auto; padding: 0 20px; }
+.sekce { padding: 64px 0; }
+.sekce--tmava { background: var(--pozadi-2); }
+.uvodni-text { font-size: 1.15rem; color: var(--text-2); max-width: 46em; }
+
+/* Hlavička */
+.hlavicka {
+  position: sticky; top: 0; z-index: 10;
+  background: rgba(17, 18, 20, .92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--linka);
+}
+.hlavicka .obal { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; }
+.logo { color: var(--text); text-decoration: none; font-weight: 700; font-size: 1.1rem; white-space: nowrap; }
+.logo span { color: var(--akcent); }
+.menu { display: flex; gap: 4px; flex-wrap: wrap; align-items: center; }
+.menu a {
+  color: var(--text-2); text-decoration: none; padding: 8px 10px; border-radius: 6px; font-size: .95rem;
+}
+.menu a:hover, .menu a[aria-current="page"] { color: var(--text); background: var(--karta); }
+.menu .tlacitko { margin-left: 6px; }
+.menu-prepinac { display: none; background: none; border: 1px solid var(--linka); color: var(--text); border-radius: 6px; padding: 8px 12px; font-size: 1rem; }
+
+@media (max-width: 900px) {
+  .menu-prepinac { display: block; }
+  .menu { display: none; position: absolute; top: 64px; left: 0; right: 0; background: var(--pozadi); border-bottom: 1px solid var(--linka); flex-direction: column; align-items: stretch; padding: 12px 20px 20px; }
+  .menu.otevrene { display: flex; }
+  .menu a { padding: 12px 10px; font-size: 1.05rem; }
+  .menu .tlacitko { margin: 8px 0 0; text-align: center; }
+}
+
+/* Tlačítka */
+.tlacitko {
+  display: inline-block; background: var(--akcent); color: #1a1205 !important; font-weight: 700;
+  padding: 12px 22px; border-radius: 999px; text-decoration: none; border: 0; cursor: pointer;
+}
+.tlacitko:hover { background: #ffc56b; }
+.tlacitko--obrys { background: transparent; color: var(--text) !important; border: 1px solid var(--linka); }
+.tlacitko--obrys:hover { background: var(--karta); }
+.tlacitka { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+
+/* Úvodní blok */
+.hero {
+  position: relative; min-height: 78vh; display: flex; align-items: flex-end;
+  background: #000 center/cover no-repeat;
+}
+.hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.15) 0%, rgba(0,0,0,.55) 55%, rgba(17,18,20,1) 100%); }
+.hero .obal { position: relative; padding-bottom: 56px; padding-top: 120px; }
+.hero p { font-size: clamp(1.1rem, 2.2vw, 1.35rem); max-width: 34em; }
+.hero .druhy-radek { color: var(--text-2); font-size: 1.05rem; }
+.hero--mala { min-height: 46vh; }
+
+/* Dlaždice služeb */
+.dlazdice { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+.dlazdice a {
+  position: relative; display: flex; align-items: flex-end; aspect-ratio: 3/4; border-radius: var(--zaobleni);
+  overflow: hidden; text-decoration: none; color: var(--text); background: var(--karta) center/cover no-repeat;
+}
+.dlazdice a::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, rgba(0,0,0,.85)); transition: opacity .2s; }
+.dlazdice a:hover::before { opacity: .7; }
+.dlazdice .popis { position: relative; padding: 16px; }
+.dlazdice strong { display: block; font-size: 1.2rem; }
+.dlazdice small { color: var(--akcent); font-weight: 600; font-size: .95rem; }
+
+/* Výhody */
+.vyhody { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; counter-reset: v; }
+.vyhoda { background: var(--karta); border-radius: var(--zaobleni); padding: 22px; }
+.vyhoda h3::before { counter-increment: v; content: counter(v) ". "; color: var(--akcent); }
+.vyhoda p { color: var(--text-2); margin: 0; }
+
+/* Galerie */
+.galerie { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+.galerie a { display: block; aspect-ratio: 3/2; overflow: hidden; border-radius: 6px; background: var(--karta); }
+.galerie img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; transition: transform .3s; }
+.galerie a:hover img { transform: scale(1.03); }
+.galerie .chybi { display: flex; align-items: center; justify-content: center; color: var(--text-2); font-size: .85rem; text-align: center; padding: 10px; }
+
+/* Lightbox */
+.lightbox { position: fixed; inset: 0; background: rgba(0,0,0,.94); display: none; align-items: center; justify-content: center; z-index: 50; }
+.lightbox.otevrene { display: flex; }
+.lightbox img { max-width: 94vw; max-height: 88vh; object-fit: contain; }
+.lightbox button { position: absolute; background: rgba(255,255,255,.1); color: #fff; border: 0; font-size: 2rem; width: 52px; height: 52px; border-radius: 50%; cursor: pointer; }
+.lightbox .zavrit { top: 16px; right: 16px; font-size: 1.6rem; }
+.lightbox .predchozi { left: 12px; }
+.lightbox .dalsi { right: 12px; }
+
+/* Ceny */
+.ceny { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+.cena { background: var(--karta); border-radius: var(--zaobleni); padding: 24px; border: 1px solid var(--linka); display: flex; flex-direction: column; }
+.cena--hlavni { border-color: var(--akcent); }
+.cena .castka { font-size: 1.9rem; font-weight: 800; color: var(--akcent); margin: 4px 0 2px; }
+.cena .pozn { color: var(--text-2); font-size: .95rem; }
+.cena ul { padding-left: 1.1em; margin: 14px 0 0; color: var(--text-2); }
+.cena li { margin-bottom: 4px; }
+
+.tabulka { width: 100%; border-collapse: collapse; margin: 8px 0 24px; font-size: .98rem; }
+.tabulka th, .tabulka td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--linka); vertical-align: top; }
+.tabulka th { color: var(--text-2); font-weight: 600; font-size: .9rem; }
+.tabulka td:nth-child(2) { white-space: nowrap; color: var(--akcent); font-weight: 700; }
+@media (max-width: 640px) {
+  .tabulka thead { display: none; }
+  .tabulka tr { display: block; padding: 12px 0; border-bottom: 1px solid var(--linka); }
+  .tabulka td { display: block; border: 0; padding: 2px 0; white-space: normal !important; }
+}
+
+.seznam-podminek { padding-left: 1.1em; color: var(--text-2); }
+.seznam-podminek li { margin-bottom: 8px; }
+.seznam-podminek strong { color: var(--text); }
+
+/* Postup */
+.postup { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; counter-reset: k; }
+.krok { border-left: 3px solid var(--akcent); padding: 4px 0 4px 16px; }
+.krok strong::before { counter-increment: k; content: counter(k) ". "; }
+.krok p { color: var(--text-2); margin: 4px 0 0; font-size: .97rem; }
+
+/* Výzva */
+.vyzva { text-align: center; }
+.vyzva p { color: var(--text-2); max-width: 36em; margin: 0 auto 8px; }
+
+/* Kontakt */
+.kontakt-mrizka { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+.kontakt-mrizka .vyhoda h3::before { content: none; }
+.doplnit { background: #5a2b00; color: #ffd9a3; padding: 1px 6px; border-radius: 4px; font-size: .9em; }
+
+/* Patička */
+.paticka { border-top: 1px solid var(--linka); padding: 36px 0 48px; color: var(--text-2); font-size: .92rem; }
+.paticka .obal { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+.paticka a { color: var(--text-2); }
+.paticka strong { color: var(--text); }
