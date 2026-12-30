@@ -76,10 +76,17 @@ p { margin: 0 0 1em; }
   background: #000 center/cover no-repeat;
 }
 .hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.15) 0%, rgba(0,0,0,.55) 55%, rgba(17,18,20,1) 100%); }
-.hero .obal { position: relative; padding-bottom: 56px; padding-top: 120px; }
+.hero .obal { position: relative; width: 100%; padding-bottom: 56px; padding-top: 120px; }
 .hero p { font-size: clamp(1.1rem, 2.2vw, 1.35rem); max-width: 34em; }
 .hero .druhy-radek { color: var(--text-2); font-size: 1.05rem; }
 .hero--mala { min-height: 46vh; }
+
+/* Na mobilu je celá rodina nahoře a text až pod ní */
+@media (max-width: 640px) {
+  .hero--uvod { min-height: 0; background-size: 125% auto; background-position: center top; background-color: var(--pozadi); }
+  .hero--uvod::before { background: linear-gradient(180deg, rgba(0,0,0,.05) 0, rgba(0,0,0,.1) 180px, rgba(17,18,20,1) 305px); }
+  .hero--uvod .obal { padding-top: 285px; padding-bottom: 24px; }
+}
 
 /* Dlaždice služeb */
 .dlazdice { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
@@ -152,6 +159,9 @@ p { margin: 0 0 1em; }
 .kontakt-mrizka { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
 .kontakt-mrizka .vyhoda h3::before { content: none; }
 .doplnit { background: #5a2b00; color: #ffd9a3; padding: 1px 6px; border-radius: 4px; font-size: .9em; }
+
+/* Čtyři karty jako 2 × 2 */
+.ceny--po-dvou { grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); }
 
 /* Patička */
 .paticka { border-top: 1px solid var(--linka); padding: 36px 0 48px; color: var(--text-2); font-size: .92rem; }
